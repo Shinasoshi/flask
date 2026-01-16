@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My favorite movies to watch</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+          integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+<h1>
+    Jestem na stronie domowej
+    <br><a href='addMovie'>Idź do strony dodawania</a>
+</h1>
+<main>
+    <div class="container">
+        <div class="row">
+            <div class="column">
+                <h2><i class="fa-solid fa-film"></i> Titles</h2>
+                <form method="POST" action="/">
+                    <ul id="list">
+                        {% for movie in movies %}
+                            <li>
+                                <input type="checkbox" name="movieToRemove" value="{{ movie[0] }}">
+                                {{ movie[1] }}, {{ movie[2] }}, {{ movie[3] }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <button name="button" type="submit"><i class="fa-solid fa-xmark"></i> Delete selected</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+
+<footer>
+    <div class="container">
+        <hr>
+        @ My Movie Database. All rights reserved.
+    </div>
+</footer>
+</html>

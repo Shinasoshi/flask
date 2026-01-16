@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My favorite movies to watch</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
+          integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+<main>
+<h1>Jestem na stronie filmów<br><a href='/'>Idź do strony domowej</a></h1>
+    <div class="container">
+        <div class="row">
+            <div class="column">
+                <h2><i class="fa-solid fa-plus"></i> Add movie</h2>
+                <form method="POST" action="/addMovie">
+                    <p>Title:<input id="title" name="title" type="text"></p>
+                    <p>Year:<input id="year" name="year" type="text"></p>
+                    <p>Actors:<input id="actors" name="actors" type="text"></p>
+                    <button name="button" type="submit"><i class="fa-solid fa-circle-plus"></i> Add</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+<footer>
+    <div class="container">
+        <hr>
+        @ My Movie Database. All rights reserved.
+    </div>
+</footer>
+</html>

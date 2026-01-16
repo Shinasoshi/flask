@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<head>
+    <title>My favorite movies to watch</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/milligram/1.4.1/milligram.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>My favorite movies to watch</h1>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+        
+            <div class="row">
+                <div class="column">
+                    <h2><i class="fa-solid fa-film"></i> Titles</h2>
+                    <ul id="list">
+                        {% for movie in movies %}
+                            <li>{{ movie[1] }}, {{ movie[2] }}, {{ movie[3] }}</li>
+                        {% endfor %}
+                    </ul>
+                    <button onclick="deleteMovies()"><i class="fa-solid fa-xmark"></i> Delete selected</button>
+                </div>
+                <div class="column">
+                    <h2><i class="fa-solid fa-plus"></i> Add movie</h2>
+                    <p>Title:<input id="title" type="text"></p>
+                    <p>Year:<input id="year" type="text"></p>
+                    <p>Actors:<input id="actors" type="text"></p>
+                    <button onclick="addMovie()"><i class="fa-solid fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <hr>
+            @ My Movie Database. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
